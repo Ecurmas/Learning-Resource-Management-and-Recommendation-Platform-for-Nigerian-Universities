@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academic Support Admin</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="workspace admin-shell">
+    <header class="topbar">
+      <button class="menu-toggle" id="adminMenuToggle" type="button">☰</button>
+      <div>
+        <p class="eyebrow">Operations console</p>
+        <h1>Academic Support Admin</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-pill" id="adminStatus">Checking access</span>
+        <a class="ghost-link" href="index.html">Student workspace</a>
+      </div>
+    </header>
+
+    <section class="auth-screen hidden" id="adminGate">
+      <div class="auth-visual">
+        <p class="eyebrow">Admin access</p>
+        <h1>Sign in with an administrator account.</h1>
+        <p class="lede">The first account created in a fresh installation becomes admin automatically. Additional admin emails can be configured in `.env`.</p>
+      </div>
+      <section class="auth-card">
+        <form class="auth-form" id="adminLoginForm">
+          <label>Email <input id="adminLoginEmail" type="email" required></label>
+          <label>Password <input id="adminLoginPassword" type="password" required></label>
+          <button type="submit">Open console</button>
+        </form>
+        <p class="form-note" id="adminLoginStatus"></p>
+      </section>
+    </section>
+
+    <section class="app-screen hidden" id="adminConsole">
+      <div class="app-layout">
+        <aside class="sidebar" id="adminSidebar">
+          <nav class="sidebar-nav">
+            <button class="nav-item active" type="button" data-admin-section="resources">Add Learning Resources</button>
+            <button class="nav-item" type="button" data-admin-section="system">System Pulse</button>
+            <button class="nav-item" type="button" data-admin-section="guidance">Add Approved Guidance</button>
+          </nav>
+        </aside>
+
+        <div class="content-area">
+          <section class="section-content active" id="adminResourcesSection">
+            <details class="surface" open>
+              <summary class="surface-header">
+                <div>
+                  <p class="eyebrow">Resource library</p>
+                  <h2>Add Learning Resource</h2>
+                </div>
+                <div class="summary-actions">
+                  <span class="status-pill" id="resourceFormStatus">Ready</span>
+                  <span class="dropdown-icon">▼</span>
+                </div>
+              </summary>
+              <form class="profile-form" id="resourceForm">
+                <label>Title <input id="adminTitle" required></label>
+                <div class="form-grid">
+                  <label>Course <input id="adminCourse" required></label>
+                  <label>Type
+                    <select id="adminType">
+                      <option value="PDF">PDF</option>
+                      <option value="VIDEO">Video</option>
+                      <option value="LINK">Link</option>
+                    </select>
+                  </label>
+                </div>
+                <label>Link <input id="adminLink" type="url" required></label>
+                <div class="form-grid">
+                  <label>Department <input id="adminDepartment"></label>
+                  <label>Level <input id="adminLevel"></label>
+                </div>
+                <div class="form-grid">
+                  <label>Learning style <input id="adminLearningStyle" placeholder="practice"></label>
+                  <label>Difficulty <input id="adminDifficulty" placeholder="beginner"></label>
+                </div>
+                <label>Keywords <input id="adminKeywords" placeholder="exam, calculus, revision"></label>
+                <label>Description <textarea id="adminDescription" rows="4"></textarea></label>
+                <button type="submit">Add resource</button>
+              </form>
+            </details>
+          </section>
+
+          <section class="section-content" id="adminSystemSection">
+            <section class="surface admin-main">
+              <div class="surface-header">
+                <div>
+                  <p class="eyebrow">System pulse</p>
+                  <h2>Resources, Students, and Logs</h2>
+                </div>
+                <button class="ghost-button" id="refreshAdmin" type="button">Refresh</button>
+              </div>
+              <div class="admin-tabs">
+                <button class="tab-button active" type="button" data-admin-tab="resources">Resources</button>
+                <button class="tab-button" type="button" data-admin-tab="knowledge">Knowledge</button>
+                <button class="tab-button" type="button" data-admin-tab="students">Students</button>
+                <button class="tab-button" type="button" data-admin-tab="logs">Support Logs</button>
+              </div>
+              <div class="admin-list" id="adminList">
+                <div class="empty-state">Loading admin data...</div>
+              </div>
+            </section>
+          </section>
+
+          <section class="section-content" id="adminGuidanceSection">
+            <details class="surface" open>
+              <summary class="surface-header">
+                <div>
+                  <p class="eyebrow">Institutional memory</p>
+                  <h2>Add Approved Guidance</h2>
+                </div>
+                <div class="summary-actions">
+                  <span class="status-pill" id="knowledgeFormStatus">Ready</span>
+                  <span class="dropdown-icon">▼</span>
+                </div>
+              </summary>
+              <form class="profile-form" id="knowledgeForm">
+                <label>Title <input id="knowledgeTitle" placeholder="How to make school fee payment" required></label>
+                <div class="form-grid">
+                  <label>Category <input id="knowledgeCategory" placeholder="school_fees" required></label>
+                  <label>Course <input id="knowledgeCourse" placeholder="Optional"></label>
+                </div>
+                <label>Question patterns <input id="knowledgePatterns" placeholder="How do I pay fees?, school fees payment"></label>
+                <label>Keywords <input id="knowledgeKeywords" placeholder="payment, fees, portal"></label>
+                <label>Approved answer <textarea id="knowledgeAnswer" rows="7" required></textarea></label>
+                <button type="submit">Add guidance</button>
+              </form>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/admin.js"></script>
+</body>
+</html>

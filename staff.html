@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecturer Workspace</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="workspace admin-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Lecturer workspace</p>
+        <h1>Course Materials and Insights</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-pill" id="staffStatus">Checking access</span>
+        <a class="ghost-link" href="index.html">Student workspace</a>
+      </div>
+    </header>
+
+    <section class="auth-screen hidden" id="staffGate">
+      <div class="auth-visual">
+        <p class="eyebrow">Staff access</p>
+        <h1>Sign in or create a lecturer account.</h1>
+        <p class="lede">Lecturers can upload course materials, add approved guidance, and view analytics for their own resources.</p>
+      </div>
+      <section class="auth-card">
+        <div class="auth-tabs">
+          <button class="tab-button active" id="staffLoginTab" type="button">Login</button>
+          <button class="tab-button" id="staffSignupTab" type="button">Signup</button>
+        </div>
+        <form class="auth-form" id="staffLoginForm">
+          <label>Email <input id="staffLoginEmail" type="email" required></label>
+          <label>Password <input id="staffLoginPassword" type="password" required></label>
+          <button type="submit">Open workspace</button>
+        </form>
+        <form class="auth-form hidden" id="staffSignupForm">
+          <label>Full name <input id="staffSignupName" required></label>
+          <label>Email <input id="staffSignupEmail" type="email" required></label>
+          <label>Password <input id="staffSignupPassword" type="password" minlength="8" required></label>
+          <button type="submit">Create staff account</button>
+        </form>
+        <p class="form-note" id="staffLoginStatus"></p>
+      </section>
+    </section>
+
+    <section class="dashboard-grid admin-layout hidden" id="staffConsole">
+      <section class="surface">
+        <div class="surface-header"><div><p class="eyebrow">Upload</p><h2>Course Material</h2></div></div>
+        <form class="profile-form" id="staffResourceForm">
+          <label>Title <input id="staffTitle" required></label>
+          <div class="form-grid">
+            <label>Course <input id="staffCourse" required></label>
+            <label>Type <select id="staffType"><option value="PDF">PDF</option><option value="VIDEO">Video</option><option value="LINK">Link</option></select></label>
+          </div>
+          <label>Link <input id="staffLink" type="url" required></label>
+          <label>Description <textarea id="staffDescription" rows="4"></textarea></label>
+          <label>Keywords <input id="staffKeywords" placeholder="quantum physics, PHY301"></label>
+          <button type="submit">Upload material</button>
+        </form>
+      </section>
+
+      <section class="surface">
+        <div class="surface-header"><div><p class="eyebrow">Insights</p><h2>My Course Analytics</h2></div><button class="ghost-button" id="refreshStaff" type="button">Refresh</button></div>
+        <div class="admin-list" id="staffList"></div>
+      </section>
+    </section>
+  </main>
+  <script src="js/staff.js"></script>
+</body>
+</html>

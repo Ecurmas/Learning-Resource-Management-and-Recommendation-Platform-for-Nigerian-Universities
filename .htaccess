@@ -1,0 +1,2 @@
+RewriteEngine On
+RewriteRule ^(auth/signup|auth/login|auth/logout|auth/me|recommend|profile|staff/analytics|admin/resources/?[0-9]*|admin/logs|admin/students)$ backend/api/index.php [QSA,L]

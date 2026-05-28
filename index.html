@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning Resource Recommendation</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="workspace">
+    <section class="home-screen" id="homeScreen">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Learning Resource Platform</p>
+          <h1>Resource Recommendation</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="homeLoginBtn" type="button">Login</button>
+          <button class="tab-button" id="homeSignupBtn" type="button">Get Started</button>
+        </div>
+      </header>
+
+      <section class="hero-section">
+        <div class="hero-content">
+          <h2>Discover the best study materials for your courses.</h2>
+          <p class="lede">Search by keywords, view matched resources, and manage your academic profile for tailored recommendations.</p>
+          <div class="hero-actions">
+            <button class="tab-button" id="heroGetStarted" type="button">Create Account</button>
+            <button class="ghost-button" id="heroLearnMore" type="button">Learn More</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-chat">
+              <div class="hero-message assistant">
+                <p>Search for materials by keywords like calculus, exam revision, lab report, or project research.</p>
+              </div>
+              <div class="hero-message user">
+                <p>Find resources for CSC201 and differential equations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section">
+        <h2>Key Features</h2>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <h3>Resource Search</h3>
+            <p>Find relevant materials using keywords, course codes, and academic topics.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Student Personalization</h3>
+            <p>Save your profile details to improve recommendation relevance.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🛠️</div>
+            <h3>Resource Management</h3>
+            <p>Admins and staff can add, update, and monitor learning resources.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="auth-screen hidden" id="authScreen">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Learning Resource Platform</p>
+          <h1>Sign in to your workspace.</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="backToHomeBtn" type="button">← Back</button>
+        </div>
+      </header>
+
+      <div class="auth-container">
+        <div class="auth-visual">
+          <p class="eyebrow">Welcome back</p>
+          <h1>Manage your academic resources.</h1>
+          <p class="lede">Log in to search recommendations, save your academic profile, and access staff/admin tools.</p>
+        </div>
+        <section class="auth-card">
+          <div class="auth-tabs">
+            <button class="tab-button active" id="loginTab" type="button">Login</button>
+            <button class="tab-button" id="signupTab" type="button">Signup</button>
+          </div>
+
+          <form class="auth-form" id="loginForm">
+            <label>Email <input id="loginEmail" type="email" autocomplete="email" required></label>
+            <label>Password <input id="loginPassword" type="password" autocomplete="current-password" required></label>
+            <button type="submit">Sign in</button>
+          </form>
+
+          <form class="auth-form hidden" id="signupForm">
+            <label>Full name <input id="signupName" autocomplete="name" required></label>
+            <label>Email <input id="signupEmail" type="email" autocomplete="email" required></label>
+            <label>Password <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+            <div class="form-grid">
+              <label>Department <input id="signupDepartment" placeholder="Computer Science"></label>
+              <label>Level <input id="signupLevel" placeholder="200"></label>
+            </div>
+            <button type="submit">Create account</button>
+          </form>
+          <p class="form-note" id="authStatus"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="app-screen hidden" id="appScreen">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+        <div>
+          <p class="eyebrow">Recommendation workspace</p>
+          <h1>Student Resource Hub</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-pill" id="sessionUser">Signed in</span>
+          <a class="ghost-link" href="admin.html" id="adminLink">Admin</a>
+          <a class="ghost-link" href="staff.html" id="staffLink">Staff</a>
+          <button class="ghost-button" id="logoutButton" type="button">Logout</button>
+        </div>
+      </header>
+
+      <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+          <nav class="sidebar-nav">
+            <button class="nav-item active" type="button" data-section="search">Search Resources</button>
+            <button class="nav-item" type="button" data-section="profile">Student Profile</button>
+          </nav>
+        </aside>
+
+        <div class="content-area">
+          <section class="search-section section-content active" id="searchSection">
+            <section class="surface">
+              <div class="surface-header">
+                <div>
+                  <p class="eyebrow">Resource discovery</p>
+                  <h2>Search recommendations</h2>
+                </div>
+                <span class="status-pill" id="resultStatus">Ready</span>
+              </div>
+              <form class="profile-form" id="searchForm">
+                <label>Keywords <input id="keywordsInput" placeholder="exam revision, CSC201, statistics"></label>
+                <button type="submit">Search</button>
+              </form>
+              <div class="resource-list" id="resultsList">
+                <div class="empty-state">Search for resources to see matched recommendations.</div>
+              </div>
+            </section>
+          </section>
+
+          <section class="profile-section section-content" id="profileSection">
+            <section class="surface">
+              <div class="surface-header">
+                <div>
+                  <p class="eyebrow">Personalization</p>
+                  <h2>Student Profile</h2>
+                </div>
+                <span class="status-pill" id="profileStatus">Ready</span>
+              </div>
+              <form class="profile-form" id="profileForm">
+                <label>Department <input id="departmentInput" placeholder="Computer Science"></label>
+                <label>Level <input id="levelInput" placeholder="200"></label>
+                <label>Current courses <input id="coursesInput" placeholder="CSC201, MTH101"></label>
+                <label>Learning style
+                  <select id="learningStyleInput">
+                    <option value="">Select style</option>
+                    <option value="reading">Reading</option>
+                    <option value="visual">Visual</option>
+                    <option value="practice">Practice</option>
+                    <option value="mixed">Mixed</option>
+                  </select>
+                </label>
+                <label>Support needs <input id="supportNeedsInput" placeholder="exam preparation, writing"></label>
+                <label>Academic goals <textarea id="academicGoalsInput" rows="3" placeholder="What are you working toward?"></textarea></label>
+                <button type="submit">Save profile</button>
+              </form>
+            </section>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

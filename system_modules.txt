@@ -1,0 +1,220 @@
+4.2 System Modules Implemented
+
+System Architecture Overview:
+┌─────────────────────────────────────────────────────────────────────┐
+│                        User Interface Layer                          │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐ │
+│  │  Student Portal  │  │   Admin Portal   │  │   Staff Portal   │ │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘ │
+└─────────────────────────────────────────────────────────────────────┘
+                              ↕ REST API
+┌─────────────────────────────────────────────────────────────────────┐
+│                      Backend Logic Layer (PHP)                       │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐            │
+│  │  Auth Module │  │ Chat Module  │  │  Profile     │            │
+│  └──────────────┘  └──────────────┘  └──────────────┘            │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐            │
+│  │  Resources   │  │  Knowledge   │  │  Admin/Staff │            │
+│  │   Module     │  │   Module     │  │   Module     │            │
+│  └──────────────┘  └──────────────┘  └──────────────┘            │
+└─────────────────────────────────────────────────────────────────────┘
+                              ↕ PDO
+┌─────────────────────────────────────────────────────────────────────┐
+│                    Database Layer (MySQL/MariaDB)                    │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐            │
+│  │    users     │  │ chat_sessions│  │   messages   │            │
+│  └──────────────┘  └──────────────┘  └──────────────┘            │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐            │
+│  │   profiles   │  │  resources   │  │ knowledge_   │            │
+│  └──────────────┘  └──────────────┘  │     base     │            │
+│                                    └──────────────┘            │
+└─────────────────────────────────────────────────────────────────────┘
+
+---
+
+### 1. Authentication & Authorization Module
+**Function**: Handles user signup, login, logout, role-based access control (student/staff/admin), and session management.
+
+**Algorithm (Pseudocode)**:
+```
+FUNCTION signupUser(userData):
+    VALIDATE email, password, full_name
+    IF email ALREADY EXISTS:
+        RETURN ERROR "Email already registered"
+    HASH password using password_hash()
+    INSERT new user INTO users table
+    IF first user OR email in ADMIN_EMAILS:
+        SET role = 'admin'
+    ELSE:
+        SET role = userData.role (default 'student')
+    CREATE new session
+    RETURN user data AND session
+
+FUNCTION loginUser(email, password):
+    RETRIEVE user FROM users WHERE email = email
+    IF user NOT FOUND OR password_hash NOT VERIFIED:
+        RETURN ERROR "Invalid credentials"
+    CREATE new session
+    RETURN user data AND session
+
+FUNCTION requireRole(requiredRole):
+    IF current user NOT authenticated:
+        RETURN ERROR "Login required"
+    IF current user role NOT IN requiredRole:
+        RETURN ERROR "Access denied"
+```
+
+---
+
+### 2. AI Chatbot Module
+**Function**: Real-time chat interface, session management, message storage, and recommendation integration.
+
+**Algorithm (Pseudocode)**:
+```
+FUNCTION sendMessage(userId, message, sessionId):
+    IF no sessionId:
+        CREATE new chat_session
+    ELSE:
+        VALIDATE session belongs to userId
+    SAVE user message to messages table
+    SEARCH knowledge_base for matching guidance using keyword scoring
+    IF knowledge matches found:
+        SET response = approved_answer from highest-scoring knowledge entry
+    ELSE:
+        CALL LLM API (e.g., OpenAI) with message and user profile context
+    SAVE assistant response to messages table
+    GENERATE learning recommendations based on message keywords and user profile
+    RETURN session_id, response, recommendations
+```
+
+---
+
+### 3. Student Profile Module
+**Function**: Manages student personalization data (department, level, courses, learning style, goals, etc.).
+
+**Algorithm (Pseudocode)**:
+```
+FUNCTION getProfile(userId):
+    RETRIEVE profile FROM profiles WHERE user_id = userId
+    IF profile NOT FOUND:
+        RETURN empty profile
+    RETURN profile data
+
+FUNCTION saveProfile(userId, profileData):
+    VALIDATE profile fields
+    IF profile EXISTS for userId:
+        UPDATE profile in profiles table
+    ELSE:
+        INSERT new profile into profiles table
+    RETURN saved profile data
+```
+
+---
+
+### 4. Learning Resources Module
+**Function**: Resource library management (CRUD), recommendation engine, and user-specific resource matching.
+
+**Algorithm (Pseudocode - Recommendation Engine)**:
+```
+FUNCTION recommendResources(userId, keywords, context):
+    SET scoreMultipliers = {
+        'title': 5,
+        'keywords': 5,
+        'course': 4,
+        'department': 3,
+        'level': 2,
+        'learning_style': 3
+    }
+    GET user profile FROM profiles table
+    INITIALIZE recommendations = []
+    FOR EACH resource IN resources table:
+        IF resource NOT active:
+            SKIP
+        CALCULATE baseScore = 0
+        FOR EACH keyword IN keywords:
+            FOR EACH field IN ['title', 'description', 'keywords']:
+                IF keyword IN resource[field]:
+                    ADD scoreMultipliers[field] to baseScore
+        IF user profile department matches resource department:
+            ADD scoreMultipliers['department'] to baseScore
+        IF user profile level matches resource level:
+            ADD scoreMultipliers['level'] to baseScore
+        IF user profile learning_style matches resource learning_style:
+            ADD scoreMultipliers['learning_style'] to baseScore
+        IF baseScore > 0:
+            ADD resource AND score to recommendations
+    SORT recommendations BY score DESC
+    RETURN TOP 10 recommendations
+```
+
+---
+
+### 5. Approved Guidance (Knowledge Base) Module
+**Function**: Institutional memory management (CRUD), search functionality for chatbot integration.
+
+**Algorithm (Pseudocode - Knowledge Search)**:
+```
+FUNCTION searchKnowledge(keywords, message):
+    EXTRACT additional terms FROM message (length > 3)
+    COMBINE keywords AND extracted terms
+    REMOVE duplicates
+    IF no keywords:
+        RETURN empty list
+    INITIALIZE results = []
+    FOR EACH entry IN knowledge_base:
+        IF entry NOT active:
+            SKIP
+        CALCULATE score = 0
+        FOR EACH keyword IN keywords:
+            FOR EACH field IN ['title', 'question_patterns', 'keywords', 'approved_answer', 'category']:
+                IF keyword IN entry[field]:
+                    weight = field IN ['title', 'question_patterns', 'keywords'] ? 5 : 2
+                    ADD weight to score
+        IF score > 0:
+            ADD entry AND score to results
+    SORT results BY score DESC, title ASC
+    RETURN TOP 4 results
+```
+
+---
+
+### 6. Admin Module
+**Function**: Full system administration (users, resources, knowledge base, logs).
+
+**Algorithm (Pseudocode - Admin Access Control)**:
+```
+FUNCTION requireAdmin():
+    CALL requireRole(['admin'])
+    IF check passes:
+        ALLOW access
+    ELSE:
+        RETURN ERROR "Admin privileges required"
+
+FUNCTION getAdminData():
+    resources = GET all learning resources
+    students = GET all student profiles
+    logs = GET recent support logs
+    knowledge = GET all approved guidance entries
+    RETURN { resources, students, logs, knowledge }
+```
+
+---
+
+### 7. Staff Module
+**Function**: Staff-specific resource/guidance management and analytics.
+
+**Algorithm (Pseudocode - Staff Access Control)**:
+```
+FUNCTION requireStaffOrAdmin():
+    CALL requireRole(['staff', 'admin'])
+    IF check passes:
+        ALLOW access
+    ELSE:
+        RETURN ERROR "Staff or admin privileges required"
+
+FUNCTION getStaffData(staffId):
+    resources = GET resources WHERE created_by = staffId
+    knowledge = GET knowledge_base WHERE created_by = staffId
+    analytics = GET resource engagement data for staff's resources
+    RETURN { resources, knowledge, analytics }
+```
